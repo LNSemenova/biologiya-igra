@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="description" content="Игра для повторения биологии, 5 класс">
+<title>Экспедиция в мир живого</title>
+<style>
+:root{color-scheme:light;--g:#0f5c4a;--g2:#0a4236;--sun:#ffd23f;--cor:#f0532d;--ink:#12302a;--pap:#fff;--mint:#dff5e6;--ok:#1f8a4c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--g2);color:var(--ink);font:17px/1.5 ui-rounded,"SF Pro Rounded",Nunito,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--cor);outline-offset:2px}
+#app{max-width:620px;margin:auto;min-height:100%;background:var(--mint);position:relative;display:flex;flex-direction:column}
+h1{font-size:32px;line-height:1.05;margin:0}h2{font-size:25px;line-height:1.15;margin:0 0 10px}p{margin:0 0 12px}
+.top{background:var(--g);color:#fff;padding:18px 18px 16px;padding-top:max(18px,env(safe-area-inset-top))}
+.top p{margin:6px 0 0;color:#d5f0e3}
+.go{display:block;width:100%;min-height:54px;padding:12px 18px;border-radius:16px;background:var(--sun);color:var(--ink);font-weight:700;font-size:18px;box-shadow:0 4px 0 #cf9f12;margin-top:14px}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #cf9f12}
+.go.alt{background:#fff;box-shadow:0 4px 0 #b6d8c5}
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:sticky;bottom:0;background:var(--g);padding:10px 12px max(10px,env(safe-area-inset-bottom));z-index:3}
+.nav button{background:#1b7460;color:#fff;border-radius:12px;min-height:48px;font-size:14px;font-weight:700;padding:4px}
+.map{position:relative}.map>svg{display:block;width:100%}
+.st{position:absolute;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:#fff;border:5px solid var(--g);font-weight:800;font-size:23px;box-shadow:0 5px 0 rgba(0,0,0,.25);padding:0}
+.st.lock{background:#d3ddd8;color:#5b6f67;border-color:#7f958c}.st.done{background:var(--sun)}.st.next{background:var(--cor);color:#fff;border-color:#fff;animation:p 1.6s infinite}
+.cap{position:absolute;transform:translateY(-50%);width:42%;background:rgba(255,255,255,.94);border-radius:12px;padding:7px 11px;font-size:15px;line-height:1.2;font-weight:700;text-align:left}
+.cap small{display:block;font-size:13px;font-weight:600;color:#3d6257}.cap b{color:#a86b00;letter-spacing:2px}
+@keyframes p{50%{transform:translate(-50%,-50%) scale(1.1)}}
+.bar{display:flex;gap:12px;align-items:center;background:var(--g);padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));color:#fff}
+.bar button{min-width:44px;min-height:44px;font-size:16px;font-weight:700}.bar b{flex:1}
+.pr{flex:1;height:14px;border-radius:9px;background:var(--g2);overflow:hidden}.pr i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .3s}
+.body{padding:20px 18px 30px;flex:1}
+.card{background:var(--pap);border-radius:22px;padding:20px;box-shadow:0 5px 0 #b6d8c5;margin-bottom:14px}
+.card svg{display:block;max-width:100%;margin:0 auto 12px}
+.card svg{max-height:36vh}.card.big{min-height:150px;display:grid;place-items:center;font-size:28px}
+.tag{font-weight:700;color:#3d6257;font-size:15px;margin:0 0 6px}
+.op{display:block;width:100%;text-align:left;background:#fff;border:3px solid #b6d8c5;border-radius:16px;min-height:54px;padding:11px 15px;margin-top:10px;font-weight:600}
+.op.ok{background:#d3f3dd;border-color:var(--ok)}.op.no{background:#ffe2d9;border-color:var(--cor)}.op.sel{background:#fff3c4;border-color:#d9a514}.op:disabled{cursor:default;color:var(--ink)}
+.fb{border-radius:18px;padding:14px 16px;margin-top:14px;background:#d3f3dd}.fb.no{background:#ffe2d9}.fb p{margin:3px 0 0}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.bins .op{margin:0;text-align:center}
+.big{font-size:24px;font-weight:800;text-align:center;line-height:1.25;padding:16px 4px}
+.two{display:grid;grid-template-columns:2fr 3fr;gap:10px}.two .op{font-size:15px;line-height:1.3;padding:9px;overflow-wrap:break-word}.gone{opacity:.28}
+.shake{animation:s .3s}@keyframes s{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+li{margin-bottom:7px}ul,ol{padding-left:24px;margin:8px 0}
+label.ck{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d6e9dd;cursor:pointer}label.ck input{width:24px;height:24px;flex:none;accent-color:var(--ok)}
+.alb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.alb .card{margin:0;padding:14px;text-align:center;font-size:15px;line-height:1.35}.alb svg{height:100px}.off svg{filter:brightness(0);opacity:.17}
+details{background:#fff;border-radius:16px;padding:13px 16px;margin-bottom:10px}summary{font-weight:700;cursor:pointer;min-height:30px}
+.verd{font-size:28px;font-weight:800;line-height:1.15;margin:6px 0 10px}.yes{color:#14733a}.ret{color:#b8360f}.mt{height:18px;border-radius:9px;background:#d6e9dd;overflow:hidden;margin:10px 0}.mt i{display:block;height:100%;background:var(--ok)}.stt{margin-top:8px!important;font-weight:800}.stars{font-size:46px;text-align:center;color:#e6a900;line-height:1.1}.conf{position:fixed;top:-20px;width:11px;height:16px;z-index:9;pointer-events:none;animation:f 2.6s linear forwards}
+@keyframes f{to{transform:translateY(110vh) rotate(700deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pal{float:right;width:70px;margin:-34px -4px 0 8px;animation:hop .45s 2}.fb.no .pal{animation:sway .5s 2}
+@keyframes hop{50%{transform:translateY(-14px) scale(1.06)}}@keyframes sway{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--cor);color:#fff;font-weight:800;border-radius:30px;padding:10px 22px;z-index:8;white-space:nowrap;animation:up 1.9s forwards;pointer-events:none}@keyframes up{0%{opacity:0}12%,75%{opacity:1}100%{opacity:0;top:50px}}
+.hint{display:block;margin:14px auto 0;min-height:44px;padding:6px 16px;font-weight:700;color:#0f5c4a;text-decoration:underline}
+.ear{min-height:44px;padding:6px 16px;margin-top:12px;border-radius:12px;background:#dff5e6;font-weight:700}
+.qr{max-width:330px;margin:0 auto 12px}.card .qr svg{width:100%;height:auto;max-height:none;margin:0}
+.low{background:#65401f;text-align:center;padding:0 10px 14px}.low button{color:#fff;min-height:44px;margin:0 9px;text-decoration:underline}
+@media(min-width:700px){body{font-size:20px}#app{max-width:740px}.body{padding:30px 44px 40px}.card{padding:28px}h1{font-size:42px}h2{font-size:30px}.op{min-height:64px;padding:15px 20px;margin-top:13px}.two{gap:16px}.two .op{font-size:18px;padding:14px}.st{width:92px;height:92px;font-size:32px}.cap{font-size:20px;padding:11px 16px}.cap small{font-size:16px}.nav button{font-size:18px;min-height:56px}.go{min-height:64px;font-size:21px}.tag,.bar button,.toast{font-size:18px}.card svg{max-height:38vh}.pal{width:92px;margin-top:-46px}.alb{grid-template-columns:repeat(3,minmax(0,1fr))}.alb .card{font-size:17px}.verd{font-size:34px}}
+@media(max-width:390px){.card{padding:16px}.two .op{font-size:14px}h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+</style></head><body><main id="app"></main><div id="say" class="sr" aria-live="polite"></div>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+{
+/* ======= СОДЕРЖАНИЕ: билеты, термины, дни ======= */
+// 15 вопросов теории: вопрос и то, что важно сказать
+const T=[
+["Жизнедеятельность организмов. Основные свойства живого",["Организм — это отдельное живое существо: растение, животное, гриб, бактерия","Живое состоит из клеток","Питание: организм получает вещества и энергию","Дыхание: организм поглощает кислород и выделяет углекислый газ, при этом освобождается энергия","Выделение: удаляются ненужные и вредные вещества. Всё вместе — обмен веществ с окружающей средой","Рост (увеличение размеров) и развитие (появление новых качеств)","Размножение: воспроизведение себе подобных","Раздражимость: ответ на воздействия среды. Движение есть и у растений, только медленное","Вывод: в неживой природе бывают отдельные признаки (сосулька растёт), но все вместе они есть только у живого"]],
+["Биология — система наук о живой природе. Связь с другими науками",["Биология — наука о живой природе («биос» — жизнь, «логос» — учение)","Ботаника изучает растения, зоология — животных","Микология изучает грибы, микробиология — микроорганизмы","Цитология изучает клетки, экология — связи организмов друг с другом и со средой","Анатомия изучает строение организма, физиология — его работу","Связь с другими науками: с химией — биохимия, с физикой — биофизика, с географией — биогеография","Биология нужна медицине, сельскому хозяйству и охране природы"]],
+["Методы изучения природы. Лабораторное оборудование",["Метод — это способ изучения","Наблюдение: следим за объектом и не вмешиваемся","Эксперимент (опыт): специально создаём или меняем условия","Измерение: определяем длину, массу, температуру с помощью приборов","Описание и сравнение: записываем признаки, ищем сходства и различия","Оборудование: микроскоп, лупа, пробирка, колба, пипетка, пинцет, препаровальная игла, предметное и покровное стёкла","Правила: слушать учителя, ничего не пробовать на вкус, осторожно обращаться со стеклом"]],
+["Увеличительные приборы. Микроскоп. Временный микропрепарат",["Приборы: ручная лупа (обычно от 2 до 20 раз), штативная лупа (10–25 раз), световой микроскоп (в сотни раз)","Части микроскопа: окуляр, тубус, револьвер, объективы, штатив, предметный столик, винты, зеркало","Окуляр — у глаза, объектив — у объекта. В них находятся линзы","Общее увеличение = увеличение окуляра × увеличение объектива","Начинать работу нужно с малого увеличения","Препарат: протереть стёкла, капнуть воду, положить в неё кусочек кожицы лука и расправить","Накрыть покровным стеклом без пузырьков, убрать лишнюю воду фильтровальной бумагой"]],
+["Организм — единое целое. Классификация организмов. Уровни организации",["Организм — единое целое: все его части связаны и работают согласованно","Одноклеточные: амёба, инфузория-туфелька, бактерии. Одна клетка выполняет все функции","Многоклеточные: растения, животные, многие грибы. У клеток разные обязанности","Неклеточные формы жизни — вирусы","У многоклеточных: клетки → ткани → органы → системы органов → организм","Классификацию организмов создал Карл Линней. Вид — группа сходных особей с общим предком, дающих плодовитое потомство","Уровни жизни: молекулярный, клеточный, тканевый, органный, организменный, популяционно-видовой, биогеоценотический (экосистемный), биосферный"]],
+["Строение животной и растительной клеток. Эукариоты и прокариоты",["Клетка — наименьшая живая единица организма","Общее: мембрана защищает и пропускает вещества, цитоплазма связывает части клетки, ядро хранит наследственную информацию","Митохондрии есть в обеих клетках: они дают энергию","Органоиды — постоянные части клетки, у каждой своя работа","Только у растительной: клеточная стенка из целлюлозы (опора и защита), хлоропласты (на свету создают органические вещества), крупная вакуоль с клеточным соком (запас воды и веществ)","У животной: клеточный центр, он участвует в делении клетки","Эукариоты — клетки с ядром: растения, животные, грибы","Прокариоты — клетки без оформленного ядра: бактерии"]],
+["Химический состав клетки",["Вещества клетки бывают неорганические и органические","Неорганические: вода и минеральные соли. Воды больше всего, в среднем около 70–80 %","Вода растворяет и переносит вещества","Белки — главный строительный материал клетки","Жиры — запас энергии и защита от холода","Углеводы (сахар, крахмал) — источник энергии; целлюлоза даёт прочность","Нуклеиновые кислоты хранят и передают наследственную информацию","Опыт: крахмал от йода синеет, а жир оставляет на бумаге пятно"]],
+["Бактерии: строение, жизнедеятельность, роль. Вирусы",["Бактерии — одноклеточные прокариоты: оформленного ядра у них нет","Строение: клеточная стенка, мембрана, цитоплазма, у некоторых есть жгутики","Формы: шар — кокк, палочка — бацилла, запятая — вибрион, спираль — спирилла","Размножаются делением клетки надвое, в хороших условиях примерно каждые 20–30 минут","В плохих условиях некоторые бактерии образуют споры. Споры помогают выжить, а не размножаться","Польза: разлагают остатки организмов, дают кефир и сыр, живут в кишечнике, используются для лекарств","Вред: портят продукты и вызывают болезни — ангину, туберкулёз, холеру","Вирусы не имеют клеточного строения и размножаются только внутри живых клеток. Болезни: грипп, корь, ветрянка"]],
+["Среды обитания. Экологические факторы. Связи организмов",["Среда обитания — всё, что окружает организм и влияет на него","Четыре среды: водная, наземно-воздушная, почвенная, организменная","Экологические факторы — отдельные условия среды, которые влияют на организм","Абиотические — неживая природа: свет, температура, влажность, ветер","Биотические — влияние живых организмов друг на друга","Антропогенные — влияние человека: вырубка леса, загрязнение, посадка деревьев","Связи: хищник и жертва, паразит и хозяин, конкуренция, взаимовыгодный союз (симбиоз)"]],
+["Водная среда обитания",["Вода плотная: она поддерживает тело, но двигаться в ней труднее","Кислорода меньше, чем в воздухе","Температура меняется плавно","Света мало, с глубиной становится темно. Давление с глубиной растёт","Организмы: щука, дельфин, медуза, водоросли, кувшинка","Приспособления: обтекаемое тело, плавники или ласты, слизь, жабры у рыб","У кувшинки внутри есть полости с воздухом, поэтому листья плавают. Мелкие организмы парят в толще воды"]],
+["Наземно-воздушная среда обитания",["Много кислорода и света","Плотность воздуха маленькая, поэтому нужна прочная опора: скелет или стебель","Температура сильно меняется за сутки и по сезонам","Воды часто не хватает","Организмы: заяц, орёл, берёза, кактус","Приспособления: ноги и крылья, лёгкие, шерсть и перья","Линька, спячка и перелёты помогают пережить зиму","Растения берегут воду: колючки кактуса, сбрасывание листьев осенью"]],
+["Организмы как среда обитания",["Одни организмы живут внутри или на теле других. Того, на ком живут, называют хозяином","Условия хорошие: много пищи, постоянная температура, защита от врагов","Трудности: внутри темно, мало кислорода, хозяин защищается, сложно попасть к новому хозяину","Паразиты: аскарида, бычий цепень, блоха, вошь; растение-паразит повилика","Приспособления: присоски и крючки, упрощённое строение, очень много яиц, покровы, защищающие от переваривания","Не все жильцы вредят: полезные бактерии кишечника помогают человеку"]],
+["Почвенная среда обитания",["Почва — верхний плодородный слой земли","В почве темно, она плотная","Кислорода меньше, чем в воздухе над землёй","Перепады температуры мягче, чем на поверхности; обычно сохраняется влага","Организмы: крот, медведка, дождевой червь, бактерии, корни растений","Крот: лапы-лопаты, короткий густой мех, слабое зрение, хорошее обоняние","Дождевой червь: вытянутое тело, слизь, дышит всей поверхностью кожи. Он рыхлит почву"]],
+["Пищевые связи в природных сообществах",["Организмы в сообществе связаны питанием","Пищевая цепь показывает, кто кем питается. Стрелка идёт от пищи к тому, кто её ест","Продуценты (производители, автотрофы) — растения: создают органические вещества на свету","Консументы (потребители, гетеротрофы) — животные: едят готовые органические вещества","Редуценты (разрушители) — бактерии и грибы: превращают остатки в минеральные вещества","Пример: трава → кузнечик → лягушка → уж → ястреб","Несколько переплетённых цепей образуют пищевую сеть","Если убрать одно звено, изменится численность остальных"]],
+["Разнообразие природных сообществ",["Природное сообщество — организмы разных видов, которые живут вместе на одной территории и связаны между собой","Природные сообщества: лес, луг, степь, болото, озеро","В лесу есть ярусы: деревья, кустарники, травы, мхи. Так растения делят свет","На лугу растут травы, много насекомых","На болоте очень влажно: мох сфагнум, клюква, лягушки, цапли","Искусственные сообщества создаёт человек: поле, сад, парк, аквариум","Искусственные беднее видами и без ухода человека долго не сохраняются","Сообщества нужно беречь: в них всё взаимосвязано"]]];
+// практические задания: задание, образец ответа
+const P=[
+["Назови основные части микроскопа и расскажи, зачем они нужны",["Окуляр — в него смотрят","Тубус — трубка, которая соединяет окуляр с объективами","Револьвер — поворачивает и меняет объективы","Объектив — увеличивает предмет, направлен на препарат","Предметный столик — на него кладут препарат","Винты — наводят на резкость","Зеркало (или лампочка) — освещает препарат","Штатив — держит тубус и предметный столик"]],
+["Как подготовить микроскоп к работе?",["Поставить штативом к себе, примерно в 5–10 см от края стола","Поставить объектив малого увеличения","Глядя в окуляр, повернуть зеркало так, чтобы поле зрения стало светлым","Положить препарат на столик и закрепить зажимами","Глядя сбоку, опустить объектив почти до препарата (1–2 мм), не касаясь стекла","Глядя в окуляр, медленно поднимать тубус винтом, пока изображение не станет чётким"]],
+["Окуляр увеличивает в 10 раз, объектив — в 40. Найди общее увеличение",["Правило: увеличение окуляра умножить на увеличение объектива","10 × 40 = 400","Ответ: микроскоп увеличивает в 400 раз"]],
+["Сравни растительную и животную клетки: 3 сходства и 3 различия",["Сходства: есть мембрана, цитоплазма, ядро, митохондрии","Различие 1: клеточная стенка есть только у растительной","Различие 2: хлоропласты есть только у растительной","Различие 3: у взрослой растительной клетки крупная вакуоль, у животной её нет","Различие 4: клеточный центр — у животной","Связь с работой: в хлоропластах на свету создаётся пища, стенка даёт опору. Животная клетка получает готовую пищу"]],
+["Приведи по 2 примера каждой группы факторов и объясни влияние одного",["Абиотические: свет, температура","Биотические: волк охотится на зайца, пчела опыляет цветок","Антропогенные: вырубка леса, разлив нефти","Объяснение: зимой холодно и мало корма, поэтому ёж впадает в спячку"]],
+["Составь пищевую цепь: уж, трава, ястреб, кузнечик, лягушка. Что будет, если исчезнут лягушки?",["Трава → кузнечик → лягушка → уж → ястреб","Трава — продуцент, животные — консументы","Редуценты — бактерии и грибы: разлагают остатки всех звеньев","Без лягушек кузнечиков станет больше, и они съедят больше травы","Ужам не хватит пищи, их станет меньше, а потом станет меньше и ястребов"]],
+["Назови для каждой среды организм и 2 приспособления",["Водная — щука: обтекаемое тело, плавники, жабры","Наземно-воздушная — орёл: крылья, перья, лёгкие","Почвенная — крот: лапы-лопаты, короткий густой мех","Организменная — бычий цепень: присоски, очень много яиц"]]];
+// термины: день | термин | определение
+const W=`1|Биология|наука о живой природе
+1|Организм|отдельное живое существо
+1|Обмен веществ|поступление веществ в организм, их превращение и удаление ненужных
+1|Раздражимость|способность организма отвечать на воздействия среды
+1|Размножение|воспроизведение организмами себе подобных
+1|Ботаника|наука о растениях
+1|Зоология|наука о животных
+1|Микология|наука о грибах
+1|Цитология|наука о клетках
+2|Наблюдение|изучение объекта без вмешательства в его жизнь
+2|Эксперимент|изучение объекта в специально созданных условиях
+2|Измерение|определение величины с помощью приборов
+2|Лупа|самый простой увеличительный прибор
+2|Микроскоп|прибор для изучения очень мелких объектов
+2|Окуляр|часть микроскопа с линзами, в которую смотрят глазом
+2|Объектив|часть микроскопа с линзами, направленная на объект
+2|Чашка Петри|посуда для выращивания и изучения микроорганизмов
+2|Препаровальная игла|инструмент, которым расправляют объект
+2|Предметное стекло|стекло, на которое помещают объект исследования
+2|Покровное стекло|тонкое стекло, которым накрывают объект исследования
+2|Микропрепарат|объект, подготовленный для изучения под микроскопом
+3|Клетка|наименьшая единица живого, из которой состоят организмы
+3|Мембрана|тонкая оболочка клетки, защищает её и пропускает нужные вещества
+3|Клеточная стенка|прочная оболочка поверх мембраны, у растений состоит из целлюлозы
+3|Цитоплазма|полужидкое содержимое клетки между мембраной и ядром
+3|Ядро|часть клетки, которая хранит наследственную информацию
+3|Хлоропласты|зелёные органоиды растений, где на свету создаются органические вещества
+3|Вакуоль|полость в клетке, у растений заполнена клеточным соком
+3|Митохондрии|органоиды, которые обеспечивают клетку энергией
+3|Органоиды|постоянные части клетки, выполняющие определённые функции
+3|Эукариоты|организмы, в клетках которых есть оформленное ядро
+3|Прокариоты|организмы, в клетках которых нет оформленного ядра
+4|Вид|группа особей, сходных по строению, имеющих общего предка и дающих плодовитое потомство
+4|Систематика|наука о классификации организмов, её основатель — Карл Линней
+4|Автотрофы|организмы, которые сами создают органические вещества: растения
+4|Гетеротрофы|организмы, которые питаются готовыми органическими веществами
+4|Ткань|группа клеток, сходных по строению и выполняющих общую работу
+4|Орган|часть организма, выполняющая определённую функцию
+4|Белки|органические вещества, главный строительный материал клетки
+4|Углеводы|органические вещества, источник энергии: сахар, крахмал
+5|Бактерии|одноклеточные организмы без оформленного ядра
+5|Спора бактерии|клетка в плотной оболочке, помогает пережить плохие условия
+5|Аэробы|организмы, которым для жизни нужен кислород
+5|Анаэробы|организмы, которые могут жить без кислорода
+5|Плазмида|небольшая молекула ДНК внутри бактерии, отдельная от основной молекулы ДНК
+5|Вирусы|неклеточные формы жизни, размножаются только в живых клетках
+6|Среда обитания|всё, что окружает организм и влияет на него
+6|Экология|наука о связях организмов друг с другом и со средой
+6|Экологические факторы|условия среды, которые влияют на организм
+6|Абиотические факторы|влияние неживой природы
+6|Биотические факторы|влияние живых организмов друг на друга
+6|Антропогенные факторы|влияние человека на природу
+7|Приспособленность|признаки, которые помогают организму жить в своей среде
+8|Паразит|организм, который живёт за счёт другого и вредит ему
+8|Хозяин|организм, в котором или на котором живёт паразит
+8|Симбиоз|тесное совместное проживание организмов разных видов, часто полезное обоим
+8|Почва|верхний плодородный слой земли
+9|Пищевая цепь|ряд организмов, где каждый служит пищей следующему
+9|Продуценты|организмы, создающие органические вещества: растения
+9|Консументы|организмы, потребляющие готовые органические вещества: животные
+9|Редуценты|организмы, разлагающие остатки до минеральных веществ: бактерии и грибы
+9|Природное сообщество|организмы разных видов, живущие вместе и связанные между собой`.split("\n").map(s=>{const[a,b,c]=s.split("|");return[+a,b,c]});
+// в quiz первый вариант — правильный, игра сама перемешивает
+const q=(t,o,e)=>({k:"quiz",t,o:o.split("|"),e}), sort=(t,b,i)=>({k:"sort",t,b:b.split("|"),i:i.split(";").map(x=>{const[a,n]=x.split("|");return[a,+n]})}),
+pairs=(t,s)=>({k:"pairs",t,p:s.split(";").map(x=>x.split("|"))}), order=(t,s,e)=>({k:"order",t,i:s.split("|"),e}), les=(t,x,pic)=>({k:"les",t,x,pic}), oral=n=>({k:"oral",n}), lab=pic=>({k:"label",pic}), prac=n=>({k:"prac",n});
+const D=[
+{t:"Лагерь жизни",s:"Свойства живого, науки",st:[
+les("Кто тут живой?","Сосулька растёт, машина движется, костёр «ест» дрова. Но живыми их не назовёшь! У живого есть <b>все</b> признаки сразу.<ul><li>состоит из клеток</li><li>питается, дышит, выделяет</li><li>растёт и развивается</li><li>размножается</li><li>отвечает на воздействия среды</li></ul>","c0"),
+sort("Живое или неживое?","Живое|Неживое","гриб|0;сосулька|1;кактус|0;робот-пылесос|1;бактерия|0;облако|1"),
+pairs("Какое свойство живого спряталось?","Раздражимость|мимоза складывает листья от касания;Размножение|у кошки родились котята;Питание|корова жуёт траву;Развитие|головастик стал лягушкой;Дыхание|рыба поглощает кислород жабрами"),
+les("Одна биология — много наук","Живая природа огромная, поэтому учёные поделили работу. Ботаник знает растения, зоолог — животных, цитолог — клетки. А на границах наук появились новые: <b>био</b>химия, <b>био</b>физика, <b>био</b>география."),
+pairs("Кто что изучает?","Ботаника|растения;Зоология|животных;Микология|грибы;Цитология|клетки;Экология|связи организмов со средой"),
+q("Росток на окне повернулся к свету. Что он показал?","Раздражимость|Размножение|Выделение","Растение ответило на воздействие среды, в этом случае на свет. Это раздражимость."),
+q("Чем рост отличается от развития?","Рост — увеличение размеров, развитие — новые качества|Это одно и то же|Рост есть только у растений","Котёнок стал крупнее — это рост. Научился охотиться — это развитие."),
+q("Какая наука появилась на стыке биологии и химии?","Биохимия|Микология|Зоология","Биохимия изучает вещества и их превращения в живых организмах."),
+oral(0),oral(1)]},
+{t:"Лаборатория",s:"Методы и микроскоп",st:[
+les("Как учёные узнают тайны","<b>Наблюдение</b>: смотрим за синицей и не мешаем ей.<br><b>Эксперимент</b>: сами меняем условия. Одно растение ставим на свет, другое — в шкаф.<br><b>Измерение</b>: берём линейку, весы, термометр."),
+sort("Какой это метод?","Наблюдение|Эксперимент|Измерение","следим за гнездом в бинокль|0;одно растение поливаем, другое нет|1;узнаём массу хомяка на весах|2;записываем, когда прилетели грачи|0;ставим росток в тёмный шкаф|1;определяем температуру воды|2"),
+pairs("Зачем это в лаборатории?","Чашка Петри|изучать микроорганизмы;Ступка с пестиком|измельчать твёрдые вещества;Мерный цилиндр|отмерять жидкости;Спиртовка|нагревать вещества;Препаровальная игла|расправлять объект"),
+les("Микроскоп без секретов","<b>О</b>куляр — у <b>о</b>ка. <b>Объект</b>ив — у <b>объект</b>а. Револьвер крутит объективы, винт наводит резкость, зеркало ловит свет, а препарат лежит на предметном столике.","mic"),
+lab("mic"),
+les("Считаем увеличение","Умножаем окуляр на объектив. Окуляр ×10, объектив ×20, значит <b>10 × 20 = 200</b>. Предмет увеличен в 200 раз!"),
+{k:"mag"},{k:"mag"},{k:"mag"},
+order("Собери препарат кожицы лука. Сначала готовим стекло, потом берём лук","Протереть стёкла салфеткой|Капнуть воду на предметное стекло|Снять кусочек кожицы лука|Положить кожицу в воду и расправить|Накрыть покровным стеклом|Убрать лишнюю воду фильтровальной бумагой","Покровное стекло опускают под наклоном, чтобы не было пузырьков."),
+q("С какого увеличения начинают работу?","С малого|С большого|С любого","На малом увеличении видно больше места, и объект легче найти."),
+q("Чем берут маленькую каплю воды?","Пипеткой|Пинцетом|Препаровальной иглой","Пипетка — для капель. Пинцетом берут мелкие предметы."),
+oral(2),oral(3),prac(1)]},
+{t:"Город Клетка",s:"Растительная и животная",st:[
+les("Клетка похожа на город","<b>Мембрана</b> — граница с пропускным пунктом. <b>Ядро</b> — мэрия, там хранятся все планы. <b>Митохондрии</b> — электростанции. <b>Цитоплазма</b> заполняет весь город и связывает его части. <b>Клеточный центр</b> помогает клетке делиться.","ani"),
+lab("ani"),
+les("У растений есть кое-что ещё","<b>Клеточная стенка</b> — прочный забор. <b>Хлоропласты</b> — зелёные кухни, где готовят пищу на свету. <b>Вакуоль</b> — склад с клеточным соком.","pla"),
+lab("pla"),
+sort("В какой клетке это есть?","Только в растительной|В обеих","хлоропласты|0;ядро|1;клеточная стенка|0;митохондрии|1;крупная вакуоль с соком|0;цитоплазма|1;мембрана|1"),
+pairs("Кто чем занят?","Ядро|хранит наследственную информацию;Митохондрии|дают энергию;Хлоропласты|создают пищу на свету;Мембрана|пропускает нужные вещества;Вакуоль|хранит клеточный сок"),
+les("Эу- и про-","<b>Эукариоты</b> — организмы, в клетках которых есть оформленное ядро: растения, животные, грибы.<br><b>Прокариоты</b> — организмы без оформленного ядра в клетке: бактерии.<br>Запоминалка: «<b>про</b>кариоты <b>про</b>пустили ядро»."),
+sort("Эукариоты или прокариоты?","Эукариоты|Прокариоты","ромашка|0;кишечная палочка|1;кошка|0;подберёзовик|0;молочнокислая бактерия|1;амёба|0"),
+q("Какой органоид участвует в делении животной клетки?","Клеточный центр|Хлоропласт|Клеточная стенка","На схеме животной клетки обязательно подпиши клеточный центр."),
+q("Почему листья зелёные?","В хлоропластах есть зелёное вещество хлорофилл|В ядре зелёная краска|Вакуоль зелёная","Хлорофилл улавливает свет."),
+oral(5),prac(3)]},
+{t:"Кухня клетки",s:"Вещества и организм",st:[
+les("Из чего приготовлена клетка?","<b>Неорганические вещества:</b> вода (её больше всего) и минеральные соли.<br><b>Органические:</b> белки, жиры, углеводы и нуклеиновые кислоты."),
+sort("Разложи вещества по полкам","Неорганические|Органические","вода|0;белки|1;минеральные соли|0;жиры|1;крахмал|1;нуклеиновые кислоты|1"),
+pairs("Кто за что отвечает?","Вода|растворяет и переносит вещества;Белки|строят клетку;Жиры|запасают энергию;Углеводы|быстро дают энергию;Нуклеиновые кислоты|хранят наследственную информацию"),
+q("На картофель капнули йод, и он посинел. Что нашли?","Крахмал|Жир|Белок","Крахмал синеет от йода. Это известный школьный опыт."),
+q("Семечко раздавили на бумаге, осталось прозрачное пятно. Что это?","Жир|Минеральная соль|Крахмал","Пятно от воды высохнет, а жирное останется."),
+les("Один за всех","Амёба — это одна клетка, и она делает всё сама. В тебе триллионы клеток, и у них разные профессии. Клетки складываются в ткани, ткани — в органы, органы — в системы органов. Поэтому организм — <b>единое целое</b>.","c0"),
+order("Построй организм: от малого к большому","Клетка|Ткань|Орган|Система органов|Организм","Например: мышечная клетка → мышечная ткань → сердце → кровеносная система → человек."),
+sort("Сколько клеток?","Одна клетка|Много клеток|Нет клеток","амёба|0;вирус гриппа|2;дуб|1;инфузория-туфелька|0;муравей|1;вирус кори|2"),
+order("Уровни жизни: от малого к большому","Молекулярный|Клеточный|Тканевый|Органный|Организменный|Популяционно-видовой|Биогеоценотический|Биосферный","Молекула → клетка → ткань → орган → один заяц → все зайцы леса → весь лес → вся живая планета."),
+oral(4),oral(6)]},
+{t:"Остров микробов",s:"Бактерии и вирусы",st:[
+les("Малыши-невидимки","Бактерия — одна клетка <b>без оформленного ядра</b>. По форме бывают: шарик — <b>кокк</b>, палочка — <b>бацилла</b>, запятая — <b>вибрион</b>, спираль — <b>спирилла</b>.","c4"),
+pairs("Узнай по форме","Кокк|шарик;Бацилла|палочка;Вибрион|запятая;Спирилла|спираль"),
+q("Зачем бактерии спора?","Чтобы пережить плохие условия|Чтобы размножаться|Чтобы двигаться","Ловушка! У грибов споры нужны для размножения, а у бактерий — для выживания."),
+q("Как размножаются бактерии?","Делением клетки надвое|Семенами|Откладывают яйца","Была одна, стало две, потом четыре, потом восемь…"),
+sort("Бактерии: польза или вред?","Польза|Вред","кефир и сыр|0;ангина|1;разлагают опавшие листья|0;портят продукты|1;помогают пищеварению|0;туберкулёз|1"),
+les("Вирус — пират","Вирус вообще <b>не клетка</b>. Сам он не питается и не растёт. Как пират, он захватывает живую клетку и заставляет её делать новые вирусы. Антибиотики действуют на бактерий, а на вирусы — нет."),
+sort("Бактерия или вирус?","Бактерия|Вирус","нет клеточного строения|1;делится надвое|0;вызывает грипп|1;делает кефир|0;размножается только в чужой клетке|1;имеет цитоплазму|0"),
+q("Что будет, если исчезнут бактерии, разлагающие остатки?","Земля покроется остатками организмов|Ничего не изменится|Почва станет плодороднее","Бактерии разлагают остатки и возвращают вещества в почву."),
+q("Как защититься от болезнетворных бактерий?","Мыть руки и кипятить воду|Меньше гулять|Реже есть","Помогают мытьё рук, чистая вода, свежие продукты и прививки."),
+oral(7)]},
+{t:"Перекрёсток сред",s:"Среды и факторы",st:[
+les("Четыре дома природы","<b>Водная</b> — щука. <b>Наземно-воздушная</b> — заяц. <b>Почвенная</b> — крот. <b>Организменная</b> — аскарида внутри хозяина."),
+sort("Кто где живёт?","Водная|Наземно-воздушная|Почвенная|Организм","медуза|0;белка|1;крот|2;бычий цепень|3;дождевой червь|2;карась|0;аскарида|3;берёза|1"),
+les("Что влияет на жизнь?","<b>А</b>биотические — приставка «а» значит «не»: неживая природа.<br><b>Био</b>тические — живые организмы.<br><b>Антропо</b>генные — «антропос» по-гречески «человек»."),
+sort("Определи фактор","Абиотический|Биотический|Антропогенный","мороз|0;лиса поймала мышь|1;вырубка леса|2;яркий свет|0;пчела опыляет цветок|1;завод загрязнил реку|2;засуха|0;люди посадили сад|2"),
+pairs("Какая это связь?","Хищник и жертва|волк и заяц;Паразит и хозяин|блоха и собака;Взаимная польза|пчела и цветок;Конкуренция|две ели борются за свет"),
+q("Человек развесил кормушки. Какой это фактор?","Антропогенный|Абиотический|Биотический","Всё, что делает человек, и плохое, и хорошее, — антропогенный фактор."),
+q("Осенью дни короче, и птицы улетают. Какой фактор меняется?","Абиотический: длина дня|Антропогенный: люди|Биотический: хищники","Свет относится к неживой природе. Длина дня — сигнал к перелёту."),
+oral(8),prac(4)]},
+{t:"Море и небо",s:"Водная и наземная среды",st:[
+les("Жизнь в воде","Вода держит тело, зато плыть сквозь неё трудно. Поэтому рыба <b>обтекаемая и скользкая</b>. Кислорода в воде мало, и помогают <b>жабры</b>. Чем глубже, тем темнее и тем больше давление.","c6"),
+les("Жизнь на суше и в воздухе","Воздуха и света много, а воды часто не хватает. Днём жарко, ночью холодно, зимой мороз. Воздух не держит тело, поэтому нужны <b>скелет или прочный стебель</b>."),
+sort("Какая среда описана?","Водная|Наземно-воздушная","много кислорода|1;с глубиной растёт давление|0;резкие перепады температуры|1;среда плотная|0;с глубиной темнеет|0;часто не хватает влаги|1"),
+pairs("Зачем это нужно?","Жабры|дышать в воде;Обтекаемое тело|легче плыть;Колючки кактуса|испарять меньше воды;Густая шерсть|сохранять тепло;Перепонки на лапах|грести как вёслами"),
+q("Почему кувшинка не тонет?","Внутри неё есть полости с воздухом|Она очень сухая|Её держат рыбы","Воздух внутри листьев и стеблей работает как спасательный круг."),
+q("Чем дышит дельфин?","Лёгкими|Жабрами|Кожей","Дельфин — млекопитающее. Он живёт в воде, но всплывает за воздухом."),
+q("Почему берёза осенью сбрасывает листья?","Чтобы зимой не терять воду|Чтобы стать легче|Чтобы накормить зверей","Зимой корни почти не берут воду, а через листья она испаряется."),
+q("Почему в море есть животные гораздо крупнее слона?","Плотная вода поддерживает тело|В море теплее|Там нет врагов","Синий кит может весить больше ста тонн. На суше такое тело было бы трудно держать."),
+oral(9),oral(10)]},
+{t:"Подземелье",s:"Почва и организм-дом",st:[
+les("Тёмное подземелье","В почве темно и тесно, кислорода мало. Зато там нет резких перепадов температуры. У крота лапы — <b>лопаты</b>, мех короткий и густой, глаза крошечные. Червь дышит <b>кожей</b>.","c7"),
+les("Дом — это кто-то живой","Внутри хозяина тепло и полно еды. Но темно, мало кислорода, и организм хозяина борется с гостем. Поэтому у многих паразитов есть <b>присоски и крючки</b>, а яиц они откладывают очень много."),
+sort("Почва или организм хозяина?","Почвенная|Организменная","крот|0;аскарида|1;медведка|0;полезные бактерии кишечника|1;присоски и крючки|1;лапы-лопаты|0"),
+pairs("Приспособление и его польза","Лапы крота|рыть ходы;Присоски цепня|держаться в кишечнике;Слизь червя|легче двигаться и дышать;Очень много яиц|кто-то точно найдёт хозяина;Прыжок блохи|попасть на нового хозяина"),
+q("Почему после дождя черви выползают наверх?","В залитой почве им не хватает кислорода|Они хотят пить|Они ищут солнце","Вода заполняет ходы и вытесняет воздух. Так это обычно объясняют в школе."),
+q("Чем полезен дождевой червь?","Рыхлит почву и делает её плодороднее|Ест вредителей|Поливает растения","По его ходам к корням проходят воздух и вода."),
+q("Какой гость НЕ вредит хозяину?","Полезные бактерии кишечника|Аскарида|Вошь","Бактерии кишечника помогают человеку. Это пример взаимной пользы."),
+q("Какое растение — паразит?","Повилика|Ромашка|Берёза","Повилика обвивает другое растение и высасывает из него соки."),
+oral(11),oral(12),prac(6)]},
+{t:"Лес связей",s:"Пищевые цепи, сообщества",st:[
+les("Кто кого ест?","Пищевая цепь обычно начинается с растения. Стрелка значит «идёт в пищу»: она смотрит <b>на того, кто ест</b>.<br>Трава → кузнечик → лягушка → уж → ястреб.<br><br><b>Продуценты</b> — растения, они создают пищу. <b>Консументы</b> — животные, они едят готовое. <b>Редуценты</b> — бактерии и грибы, они разлагают остатки.","c8"),
+order("Собери пищевую цепь луга","Трава|Кузнечик|Лягушка|Уж|Ястреб","Трава — продуцент, все животные здесь — консументы."),
+order("А теперь цепь водоёма","Водоросли|Дафния|Карась|Щука","Дафния — крошечный рачок, который питается водорослями."),
+sort("Кто это по профессии?","Продуцент|Консумент|Редуцент","дуб|0;заяц|1;бактерии гниения|2;водоросли|0;волк|1;плесень|2;кузнечик|1"),
+q("Из цепи исчезли лягушки. Что будет сначала?","Кузнечиков станет больше, а ужам не хватит еды|Травы станет больше|Ничего не изменится","Кузнечиков ловят реже, и они съедают больше травы. А ужи голодают."),
+les("Природные соседи","<b>Природное сообщество</b> — разные виды, которые живут вместе и связаны. В лесу растения растут этажами — <b>ярусами</b>. Поле и сад создал человек, поэтому это <b>искусственные</b> сообщества."),
+sort("Природное или искусственное?","Природное|Искусственное","болото|0;пшеничное поле|1;степь|0;аквариум|1;дубрава|0;яблоневый сад|1"),
+order("Ярусы леса: сверху вниз","Высокие деревья|Кустарники|Травы|Мхи","Внизу света мало, там живут теневыносливые растения."),
+q("Почему поле без человека долго не сохранится?","В нём мало видов, и его займут другие растения|Там нет солнца|Там нет почвы","Чем больше видов и связей, тем устойчивее сообщество."),
+oral(13),oral(14),prac(5)]},
+{t:"Вершина знаний",s:"Репетиция зачёта",st:[
+les("Генеральная репетиция","Всё как на зачёте, только без оценок. Сначала разминка, потом билет: два вопроса и практика. Отвечай вслух, можно бабушке!","c9"),
+{k:"mix",n:12},{k:"mag"},lab("mic"),lab("ani"),lab("pla"),{k:"ticket"}]}];
+// «Верю — не верю»: утверждение, верно ли (1/0), пояснение
+const TF=[
+[["Грибы относятся к растениям",0,"Грибы — отдельное царство живой природы."],["Растения умеют двигаться",1,"Например, молодой подсолнух поворачивается за солнцем."],["Кристалл соли растёт, значит, он живой",0,"Одного признака мало: он не питается, не дышит и не размножается."],["Сухое семя в пакетике может быть живым",1,"Оно как будто спит и ждёт воды и тепла."]],
+[["Окуляр ×10 и объектив ×4 вместе дают увеличение 14",0,"Нужно умножать: 10 × 4 = 40."],["Лупа устроена проще микроскопа",1,"Лупа — простейший увеличительный прибор."],["Начинать лучше с самого большого увеличения",0,"Начинают с малого: так объект легче найти."],["При наблюдении учёный старается не вмешиваться",1,"Если он сам меняет условия, это уже эксперимент."]],
+[["У животной клетки есть клеточная стенка",0,"Снаружи у неё мембрана, а клеточной стенки нет."],["Митохондрии есть и у растений, и у животных",1,"Энергия нужна и тем и другим."],["В клетках белой кожицы лука нет хлоропластов",1,"Луковица растёт без света, поэтому её чешуи не зелёные."],["Бактерии — эукариоты",0,"Бактерии — прокариоты: оформленного ядра у них нет."]],
+[["Больше всего в клетке белков",0,"Больше всего в клетке воды."],["Тело амёбы — это одна клетка",1,"Одна клетка и питается, и движется, и размножается."],["Ткань состоит из органов",0,"Наоборот: органы состоят из тканей."],["Крахмал — это углевод",1,"Его много в картофеле и хлебе."]],
+[["Антибиотики убивают вирус гриппа",0,"Антибиотики действуют на бактерий, а не на вирусы."],["Все бактерии вредные",0,"Многие полезны: делают кефир, разлагают остатки, живут в кишечнике."],["Из одной бактерии за час может получиться восемь",1,"Если делиться каждые 20 минут: 1 → 2 → 4 → 8."],["Вирус может размножаться в капле чистой воды",0,"Для этого ему нужна живая клетка."]],
+[["Посадка деревьев людьми — антропогенный фактор",1,"Любое влияние человека — антропогенный фактор, даже полезное."],["Ветер — биотический фактор",0,"Ветер — неживая природа, это абиотический фактор."],["На одну берёзу могут влиять сразу все три группы факторов",1,"Свет, гусеницы и человек — и всё это одной берёзе."],["Волк и заяц — это паразит и хозяин",0,"Это хищник и жертва."]],
+[["Дельфин — это рыба",0,"Это млекопитающее, он дышит лёгкими."],["В воде температура меняется плавнее, чем на суше",1,"Вода медленно нагревается и медленно остывает."],["Колючки кактуса — это изменённые листья",1,"Так кактус испаряет меньше воды."],["Чем глубже в море, тем светлее",0,"С глубиной света всё меньше."]],
+[["Крот отлично видит",0,"Зрение у него слабое, зато хорошее обоняние."],["Дождевой червь дышит кожей",1,"Поэтому его кожа должна быть влажной."],["Все, кто живёт внутри других организмов, им вредят",0,"Полезные бактерии кишечника помогают человеку."],["В почве совсем нет воздуха",0,"Воздух есть между частичками почвы, но кислорода в нём меньше."]],
+[["Стрелка в пищевой цепи смотрит на того, кого съели",0,"Она смотрит на того, кто ест."],["Грибы — редуценты",1,"Они разлагают остатки организмов."],["Аквариум — природное сообщество",0,"Его создал человек, значит, оно искусственное."],["Если исчезнет одно звено, это заметят и другие",1,"В сообществе все связаны пищей."]]];
+TF.forEach((t,i)=>{const st=D[i].st;st.splice(st.findIndex(x=>x.k=="oral"),0,{k:"tf",t:"Верю — не верю",i:t})});
+const C=[["Амёба Капля","Меняет форму и ползёт, выпуская ложноножки."],["Инфузория Туфелька","Плавает с помощью тысяч ресничек."],["Клетка Луковка","Кожицу лука часто рассматривают на первом уроке с микроскопом."],["Эвглена Зелёнка","Одна клетка с хлоропластами и жгутиком."],["Бацилла Палочка","Может пережить холод и жару, став спорой."],["Ромашка Полина","«Цветок» ромашки — это целая корзинка мелких цветков."],["Рыбка Плюх","Боковая линия помогает ей чувствовать движение воды."],["Червь Рыхлик","Ушей нет, зато он чувствует дрожание земли."],["Уж Шурш","Обыкновенного ужа легко узнать по жёлтым пятнам на голове."],["Сова Зачётка","Поворачивает голову на 270 градусов. Символ мудрости!"]];
+/* ======= РИСУНКИ ======= */
+const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff"/><circle cx="${x+1}" cy="${y+1}" r="3.6" fill="#12302a"/>`, sm=(x,y)=>`<path d="M${x-7} ${y}q7 8 14 0" fill="none" stroke="#12302a" stroke-width="3" stroke-linecap="round"/>`, V=(w,h,s,a="")=>`<svg viewBox="0 0 ${w} ${h}" ${a} aria-hidden="true">${s}</svg>`;
+const CR=[
+`<path d="M25 62C5 45 30 38 36 24S62 8 72 24s34 2 34 22-8 20-4 36-26 14-38 8-30 12-38 0 8-20-1-28z" fill="#f59a7c"/><circle cx="82" cy="68" r="11" fill="#c9482b"/>${eye(50,44)}${eye(70,44)}${sm(61,58)}`,
+`<path d="M18 62C12 30 50 12 82 24s32 44 10 58-68 12-74-20z" fill="#7cc7d9" stroke="#2f8096" stroke-width="5" stroke-dasharray="2 5"/><ellipse cx="84" cy="62" rx="12" ry="8" fill="#2f8096"/>${eye(44,44)}${eye(64,42)}${sm(55,58)}`,
+`<rect x="12" y="18" width="96" height="68" rx="16" fill="#f3e6f7" stroke="#9c5bb0" stroke-width="7"/><circle cx="88" cy="36" r="9" fill="#9c5bb0"/>${eye(46,46)}${eye(68,46)}${sm(58,62)}`,
+`<path d="M100 50q12-22 4-40" fill="none" stroke="#2c7a3d" stroke-width="4"/><path d="M8 58C30 20 84 22 106 50 84 86 34 88 8 58z" fill="#6cc05a"/><g fill="#2c7a3d"><ellipse cx="38" cy="68" rx="9" ry="5"/><ellipse cx="60" cy="74" rx="9" ry="5"/><ellipse cx="44" cy="42" rx="8" ry="5"/></g><circle cx="98" cy="48" r="4" fill="#f0532d"/>${eye(66,48)}${eye(84,50)}${sm(75,62)}`,
+`<path d="M14 70Q2 80 8 94M24 78q-8 10 0 18" fill="none" stroke="#a63d6b" stroke-width="4"/><rect x="10" y="32" width="100" height="44" rx="22" fill="#e77ba6" transform="rotate(-12 60 54)"/>${eye(66,46)}${eye(86,42)}${sm(78,58)}`,
+`<path d="M60 60v42" stroke="#2c7a3d" stroke-width="6"/><path d="M60 92q20-16 30-4-14 12-30 4" fill="#4fa04a"/><g fill="#fff" stroke="#cfd9d2">${[0,40,80,120,160,200,240,280,320].map(a=>`<ellipse cx="60" cy="20" rx="9" ry="18" transform="rotate(${a} 60 46)"/>`).join("")}</g><circle cx="60" cy="46" r="21" fill="#ffc928"/>${eye(52,42)}${eye(68,42)}${sm(60,54)}`,
+`<path d="M84 52l30-24v50z" fill="#d84a22"/><path d="M6 54C26 18 76 20 94 52 76 88 26 88 6 54z" fill="#ff8a3c"/><path d="M50 30q14-20 28-8l-6 14z" fill="#d84a22"/>${eye(32,46)}${sm(24,62)}<path d="M50 40q10 14 0 28" fill="none" stroke="#d84a22" stroke-width="4"/>`,
+`<path d="M14 88c20 8 22-30 44-22s34 6 32-30" fill="none" stroke="#d9796b" stroke-width="22" stroke-linecap="round"/><path d="M40 64l10 18M58 56l-4 22" stroke="#b4533f" stroke-width="4"/>${eye(84,34)}${eye(98,34)}${sm(92,46)}`,
+`<path d="M12 90c34 10 20-28 48-22s40-6 30-36" fill="none" stroke="#3d4f46" stroke-width="18" stroke-linecap="round"/><ellipse cx="88" cy="30" rx="20" ry="16" fill="#3d4f46"/><circle cx="72" cy="36" r="5" fill="#ffd23f"/><circle cx="104" cy="36" r="5" fill="#ffd23f"/>${eye(81,26)}${eye(96,26)}<path d="M88 45v10m0 0l-4 5m4-5l4 5" stroke="#f0532d" stroke-width="3" fill="none"/>`,
+`<path d="M26 14l16 10h36l16-10v50c0 46-68 46-68 0z" fill="#9a6a3c"/><ellipse cx="60" cy="76" rx="22" ry="22" fill="#e9cfa3"/><circle cx="45" cy="42" r="15" fill="#fff"/><circle cx="75" cy="42" r="15" fill="#fff"/><circle cx="46" cy="43" r="7" fill="#12302a"/><circle cx="74" cy="43" r="7" fill="#12302a"/><path d="M54 54h12l-6 11z" fill="#ffb01f"/><path d="M28 16L60 4l32 12-32 11z" fill="#12302a"/>`];
+const cr=i=>V(120,106,CR[i],'height="120"');
+const mito=(x,y)=>`<g><ellipse cx="${x}" cy="${y}" rx="17" ry="9" fill="#f0834f"/><path d="M${x-11} ${y}l5-4 5 8 5-8 5 6" fill="none" stroke="#a23c12" stroke-width="2"/></g>`;
+const chl=(x,y)=>`<g><ellipse cx="${x}" cy="${y}" rx="17" ry="10" fill="#3f9a3c"/><path d="M${x-9} ${y-3}h18M${x-9} ${y+3}h18" stroke="#1d5f22" stroke-width="2"/></g>`;
+// точки подписи: название, точка на детали, место кружка
+const PIC={mic:{n:"микроскопа",w:300,h:350,s:`<path d="M146 104H180q36 0 36 42V318" fill="none" stroke="#34506b" stroke-width="22"/><rect x="62" y="306" width="180" height="26" rx="10" fill="#23384d"/><rect x="112" y="66" width="36" height="92" fill="#5d7f9f"/><rect x="112" y="66" width="10" height="92" fill="#86a7c4"/><rect x="116" y="34" width="28" height="34" rx="4" fill="#23384d"/><rect x="102" y="156" width="56" height="17" rx="8" fill="#c8a13a"/><path d="M118 173h24l-4 36h-16z" fill="#23384d"/><rect x="72" y="226" width="140" height="13" rx="4" fill="#34506b"/><rect x="100" y="220" width="60" height="6" fill="#9ad7ea"/><ellipse cx="130" cy="280" rx="27" ry="10" fill="#bfe8f5" stroke="#34506b" stroke-width="4" transform="rotate(-14 130 280)"/><path d="M130 290v18" stroke="#34506b" stroke-width="6"/><circle cx="217" cy="262" r="17" fill="#c8a13a" stroke="#7d6115" stroke-width="3"/>`,
+p:[["Окуляр",120,48,40,40],["Тубус",116,112,40,104],["Револьвер",106,164,40,160],["Объектив",122,192,40,206],["Предметный столик",76,232,28,250],["Зеркало",106,284,34,292],["Винт",228,262,272,262],["Штатив",222,160,272,150]]},
+ani:{n:"животной клетки",w:320,h:255,s:`<path d="M46 130C34 60 96 28 160 34s122 26 118 98-62 90-128 86S56 196 46 130z" fill="#fde3cf" stroke="#d2774a" stroke-width="6"/><circle cx="160" cy="124" r="34" fill="#b58ad0"/><circle cx="166" cy="118" r="10" fill="#75459a"/>${mito(96,96)}${mito(222,164)}${mito(118,182)}<g stroke="#1b6f8c" stroke-width="7" stroke-linecap="round"><path d="M212 84l18 8M234 70l-4 16"/></g>`,
+p:[["Мембрана",54,77,24,40],["Ядро",146,136,24,150],["Митохондрия",226,166,296,206],["Клеточный центр",228,82,296,46],["Цитоплазма",170,186,170,236]]},
+pla:{n:"растительной клетки",w:320,h:255,s:`<rect x="44" y="26" width="232" height="190" rx="16" fill="#d9f0b8" stroke="#5c8f2e" stroke-width="13"/><rect x="53" y="35" width="214" height="172" rx="9" fill="none" stroke="#e0a13a" stroke-width="3"/><rect x="118" y="66" width="116" height="96" rx="34" fill="#a5dcef" stroke="#4a9dbb" stroke-width="3"/><circle cx="84" cy="122" r="23" fill="#b58ad0"/><circle cx="88" cy="118" r="7" fill="#75459a"/>${chl(90,62)}${chl(160,51)}${chl(94,182)}${chl(232,186)}${mito(162,184)}`,
+p:[["Мембрана",53,150,18,200],["Клеточная стенка",276,120,303,120],["Вакуоль",200,90,303,40],["Ядро",76,128,18,140],["Хлоропласт",82,60,18,40],["Митохондрия",158,186,130,238],["Цитоплазма",250,50,232,16]]}};
+const mark=(p,l,r,f)=>`<path d="M${p[1]} ${p[2]}L${p[3]} ${p[4]}" stroke="#f0532d" stroke-width="3"/><circle cx="${p[1]}" cy="${p[2]}" r="5" fill="#f0532d" stroke="#fff" stroke-width="2"/><circle cx="${p[3]}" cy="${p[4]}" r="${r}" fill="#c93a17"/><text x="${p[3]}" y="${p[4]+f*.35}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#fff">${l}</text>`;
+const pic=(k,pt)=>{if(k[0]=="c")return cr(+k[1]);const a=PIC[k];return V(a.w,a.h,a.s+(pt==null?"":mark(a.p[pt],"?",15,20)),'width="330"')};
+/* ======= ДВИЖОК ======= */
+const A=document.getElementById("app"),KEY="bio-exp-1";let S={done:{},miss:[],weak:{},snd:true,cur:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let ac;const beep=ok=>{if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();(ok?[523,784]:[240]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}};
+const $=s=>A.querySelector(s),$$=s=>[...A.querySelectorAll(s)],say=t=>{document.getElementById("say").textContent=t};
+const on=(s,f)=>$$(s).forEach((b,i)=>b.onclick=()=>f(b,i));
+const YES=["Верно!","Отлично!","Точно!","Так держать!","Здорово!"],NO=["Почти!","Бывает!","Теперь запомнится!"],pick=a=>a[Math.random()*a.length|0];
+const QZ=D.map((d,i)=>d.st.filter(x=>x.k=="quiz").map(x=>Object.assign(x,{id:i+":"+x.t})));
+const nextDay=()=>{const i=D.findIndex((_,i)=>!S.done[i]);return i<0?9:i};
+const nav=()=>`<nav class="nav"><button data-n="terms">Термины</button><button data-n="ticket">Билеты</button><button data-n="guide">Ответы</button><button data-n="album">Альбом</button></nav>`;
+const bindNav=()=>on("[data-n]",b=>({terms,ticket:()=>ticket(home),guide,album})[b.dataset.n]());
+const head=t=>`<div class="bar"><button id="back">← Карта</button><b>${t}</b></div>`;
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const show=h=>{hush();A.innerHTML=h;scrollTo(0,0);if($("#back"))$("#back").onclick=home};
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const XY=[[24,7],[74,16],[26,25],[74,34.5],[26,44],[74,53.5],[26,63],[74,72],[26,81.5],[62,92]];
+function home(){const n=nextDay(),c=Object.keys(S.done).length;
+const trees=(y,c,k)=>[...Array(9)].map((_,i)=>`<path d="M${i*52-10} ${y}l26-${60+i*k%30} 26 ${60+i*k%30}z" fill="${c}"/>`).join("");
+show(`<header class="top"><div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><h1>Экспедиция в мир живого</h1><p>${c==10?"Все станции пройдены! Тренируй билеты.":c?`Пройдено станций: ${c} из 10`:"10 станций до зачёта. Пройди одну, и откроется следующая!"}</p></div><div style="width:84px;flex:none">${V(120,106,CR[c?Math.min(c-1,9):0])}</div></div><button class="go" id="go">${c==10?"Повторить репетицию":`${S.cur[n]?"Продолжить день":"День"} ${n+1}: ${D[n].t}`}</button></header>
+<div class="map"><svg viewBox="0 0 400 1150" aria-hidden="true"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#8fdcf2"/><stop offset="1" stop-color="#dff6ea"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#35b3cf"/><stop offset="1" stop-color="#14658f"/></linearGradient></defs>
+<rect width="400" height="1150" fill="url(#a)"/><circle cx="330" cy="60" r="36" fill="#ffd23f"/><g fill="#fff"><ellipse cx="240" cy="92" rx="44" ry="13"/><ellipse cx="215" cy="82" rx="22" ry="15"/></g>
+${trees(320,"#8ccf9e",7)}${trees(365,"#4fa56b",11)}<path d="M0 335q100-45 210-10t190-8v320H0z" fill="#7cc55b"/><path d="M0 450q120-40 230 0t170-10v200H0z" fill="#5fae48"/>
+${[[330,420],[60,395],[350,575],[120,590],[205,400]].map(([x,y])=>`<g fill="#fff">${[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-7}" rx="4" ry="7" transform="rotate(${a} ${x} ${y})"/>`).join("")}</g><circle cx="${x}" cy="${y}" r="4" fill="#ffc928"/>`).join("")}
+<path d="M0 615q50-22 100 0t100 0 100 0 100 0v290H0z" fill="url(#w)"/><g fill="#ff8a3c"><path d="M60 800q24-22 48 0-24 22-48 0zm46 0l16-12v24z"/><path d="M330 690q-18-16-36 0 18 16 36 0zm-35 0l-12-9v18z"/></g><g fill="none" stroke="#bfeaf5" stroke-width="3"><circle cx="195" cy="720" r="8"/><circle cx="212" cy="695" r="5"/><circle cx="188" cy="760" r="5"/></g><path d="M350 900q-20-40 0-70t-4-60M20 900q18-40 0-80" stroke="#2f8f5b" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M0 885q110-25 210 0t190-5v280H0z" fill="#8a5a34"/><path d="M0 1000q130-26 240 4t160-8v160H0z" fill="#65401f"/><g fill="#b98a5c"><ellipse cx="330" cy="950" rx="16" ry="9"/><ellipse cx="180" cy="1040" rx="20" ry="11"/><ellipse cx="50" cy="1085" rx="15" ry="9"/></g><path d="M300 1100q20-20 36 0t34-4" stroke="#e39a8a" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M${XY.map(([x,y])=>x*4+" "+y*11.5).join("L")}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="2 20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+${D.map((d,i)=>{const[x,y]=XY[i],r=x>50;return`<button class="st ${S.done[i]?"done":i==n?"next":"lock"}" style="left:${x}%;top:${y}%" data-d="${i}" aria-label="День ${i+1}: ${d.t}. ${S.done[i]?"Пройдена":i==n?"Открыта":"Закрыта"}">${i+1}</button><div class="cap" style="top:${y}%;${r?`right:${100-x+11}%`:`left:${x+11}%`}">${d.t}<small>${d.s}</small>${S.done[i]?`<small style="color:#14733a">✓ Пройдена <b>${"★".repeat(S.done[i])}</b></small>`:i==n?`<small style="color:#b8360f">${S.cur[i]&&S.cur[i].rd>1?"Исправь ошибки":"Тебе сюда!"}</small>`:"<small>Пока закрыта</small>"}</div>`}).join("")}</div>
+<div class="low"><button id="how">Как играть</button><button id="oth">На другом устройстве</button><button id="snd">Звук: ${S.snd?"включён":"выключен"}</button></div>${nav()}`);
+$("#go").onclick=()=>S.seen?day(n):rules(()=>day(n));$("#how").onclick=()=>rules(home);$("#oth").onclick=other;on("[data-d]",b=>day(+b.dataset.d));$("#snd").onclick=()=>{S.snd=!S.snd;save();const y=scrollY;home();scrollTo(0,y)};bindNav()}
+let Q,I,F,RD,TOT,DAY,ST=null;
+// Этап пройден, когда выполнены ВСЕ задания. Невыполненные собираются в F и возвращаются следующим кругом.
+const res=ok=>{ST=ok;if(!ok)F.push(Q[I])};
+const keep=()=>{S.cur[DAY]=JSON.parse(JSON.stringify({q:Q,i:I,f:F,rd:RD,tot:TOT}));save()};
+const name=x=>x.k=="label"?"Подписать части "+PIC[x.pic].n:x.k=="mag"?"Посчитать увеличение микроскопа":x.k=="ticket"?"Ответить на билет":x.k=="oral"?"Рассказать: "+T[x.n][0]:x.k=="prac"?P[x.n][0]:x.t;
+const zad=n=>n+(n%10==1&&n%100!=11?" задание":n%10>1&&n%10<5&&(n%100<10||n%100>20)?" задания":" заданий");
+function rules(f){show(`${head("Как играть")}<div class="body"><div class="card"><h2>Правила простые</h2><ol><li>На станции — короткие рассказы и задания.</li><li>После каждого задания видно: <b class="yes">✓ выполнено</b> или <b class="ret">↻ вернёмся к нему</b>.</li><li>В конце станции — итог. Все задания выполнены? <b>Станция пройдена</b>, открывается следующая.</li><li>Что-то не получилось? Нужно повторить <b>только эти задания</b>, а не всё сначала.</li></ol><p>Одна случайная ошибка в длинном задании не страшна.</p><p><b>★★★</b> — всё с первого круга<br><b>★★</b> — со второго<br><b>★</b> — с третьего и дальше</p><p style="margin:0">Рассказ вслух проверяешь по списку: отмечай честно только то, что правда удалось сказать. Нужна хотя бы половина. Лучше, если слушает взрослый.</p></div><button class="go" id="ok">Понятно!</button></div>`);$("#ok").onclick=()=>{S.seen=1;save();f()}}
+// вопросы прошлых дней: сначала те, где были ошибки
+function warm(n,cnt){const all=QZ.slice(0,n).flat(),m=sh(all.filter(x=>S.miss.includes(x.id)));return[...m,...sh(all.filter(x=>!S.miss.includes(x.id)))].slice(0,cnt).map(x=>({...x,w:1}))}
+function day(n){const o=nextDay();if(n>o&&!S.done[n]){show(`${head("Станция закрыта")}<div class="body"><div class="card" style="text-align:center">${cr(o)}<p class="verd">Сюда пока рано</p><p>Сначала пройди станцию ${o+1}: «${D[o].t}».</p></div><button class="go" id="ok">К станции ${o+1}</button></div>`);$("#ok").onclick=()=>day(o);return}
+DAY=n;SR=0;const c=S.cur[n];PZ=c?n:null;if(c)({q:Q,i:I,f:F,rd:RD,tot:TOT}=JSON.parse(JSON.stringify(c)));else{Q=[];if(n&&n<9)Q.push(...warm(n,3));D[n].st.forEach(x=>x.k=="mix"?Q.push(...warm(9,x.n)):Q.push(x));I=0;F=[];RD=1;TOT=Q.filter(x=>x.k!="les").length}step()}
+let SR=0,PZ=null;
+const score=ok=>{beep(ok);SR=ok?SR+1:0;if(SR&&SR%5==0){const t=document.createElement("div");t.className="toast";t.textContent=SR+" верных подряд!";document.body.append(t);setTimeout(()=>t.remove(),1900)}};
+// напарник — последний найденный житель альбома
+const pal=()=>V(120,106,CR[Math.max(0,DAY-1)],'class="pal"');
+function pause(){show(`<div class="body"><div class="card" style="text-align:center">${cr(Math.max(0,DAY-1))}<p class="verd">Половина пути!</p><p style="margin:0">Потянись, выпей воды, посмотри в окно. Если на сегодня хватит, место сохранится.</p></div><button class="go" id="nx">Идём дальше</button><button class="go alt" id="lt">Продолжу потом</button></div>`);$("#nx").onclick=step;$("#lt").onclick=home}
+function step(){ST=null;if(I>=Q.length)return fin();keep();if(RD==1&&PZ!=DAY&&I>3&&I==(Q.length>>1)){PZ=DAY;return pause()}const x=Q[I];if(x.k=="ticket")return ticket(ok=>{res(ok);I++;step()},1);
+show(`<div class="bar"><button id="back" aria-label="Выйти на карту">✕</button><div class="pr"><i style="width:${I/Q.length*100}%"></i></div><span style="font-weight:700;font-size:15px">${RD>1?"Повтор ":""}${I+1}/${Q.length}</span></div><div class="body" id="b"></div>`);
+({tf:sTf,les:sLes,quiz:sQuiz,sort:sSort,pairs:sPairs,order:sOrder,label:sLabel,mag:sMag,oral:sOral,prac:sOral})[x.k](x,$("#b"))}
+const more=(b,ok,t,e,f=()=>{I++;step()})=>{const d=document.createElement("div");d.innerHTML=`${t?`<div class="fb ${ok?"":"no"}">${pal()}<b>${t}</b>${e?`<p>${e}</p>`:""}${ST==null?"":ST?`<p class="stt yes">✓ Задание выполнено</p>`:`<p class="stt ret">↻ Вернёмся к этому заданию в конце станции</p>`}</div>`:""}<button class="go" id="nx">Дальше</button>`;if($("#hint"))$("#hint").remove();b.append(d);$("#nx").onclick=f;say((t||"")+" "+(e||"").replace(/<[^>]+>/g," "));if(t)$("#nx").scrollIntoView({block:"nearest"})};
+function sLes(x,b){b.innerHTML=`<div class="card">${x.pic?pic(x.pic):""}<h2>${x.t}</h2><div>${x.x}</div>${"speechSynthesis"in window?'<button class="ear" id="ear">Послушать</button>':""}</div>`;more(b,1);
+const e=$("#ear");if(e)e.onclick=()=>{if(e.dataset.on){hush();delete e.dataset.on;e.textContent="Послушать";return}hush();const u=new SpeechSynthesisUtterance((x.t+". "+x.x).replace(/<li>/g,". ").replace(/<[^>]+>/g,m=>/^<\/?b>$/.test(m)?"":" ").replace(/→/g,", ").replace(/×/g," на "));u.lang="ru-RU";u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ru"));if(v)u.voice=v;u.onend=()=>{delete e.dataset.on;e.textContent="Послушать"};e.dataset.on=1;e.textContent="Остановить";speechSynthesis.speak(u)}}
+function sTf(x,b){const o=sh(x.i);let i=0,bad=0;const go=()=>{if(i==o.length){I++;return step()}const[a,ok,e]=o[i];b.innerHTML=`<p class="tag">Верю — не верю: ${i+1} из ${o.length}</p><div class="card big">${a}</div><div class="bins"></div>`;const B=$(".bins");B.innerHTML=[1,0].map(v=>`<button class="op" data-v="${v}" ${v==ok?'data-ok="1"':""}>${v?"Верю":"Не верю"}</button>`).join("");
+[...B.children].forEach(k=>k.onclick=()=>{const r=+k.dataset.v==ok;[...B.children].forEach(z=>{z.disabled=true;if(z.dataset.ok)z.classList.add("ok")});if(!r){k.classList.add("no");bad++}score(r);i++;if(i==o.length)res(bad<2);more(b,r,r?pick(YES):ok?"А это правда!":"А это неправда!",e,go)})};go()}
+function opts(b,o,ok,f){const d=document.createElement("div");d.innerHTML=sh(o).map(t=>`<button class="op">${t}</button>`).join("");b.append(d);const B=[...d.children];B.forEach(e=>{if(e.textContent==ok)e.dataset.ok=1;e.onclick=()=>{const r=e.textContent==ok;B.forEach(z=>{z.disabled=true;if(z.textContent==ok)z.classList.add("ok")});if(!r)e.classList.add("no");score(r);f(r)}})}
+function sQuiz(x,b){b.innerHTML=`<div class="card"><p class="tag">${RD>1?"Ещё разок":x.w?"Разминка: вспомним прошлое":"Вопрос"}</p><h2 style="margin:0">${x.t}</h2></div>`;
+opts(b,x.o,x.o[0],r=>{S.miss=S.miss.filter(i=>i!=x.id);if(!r)S.miss.push(x.id);save();res(r);more(b,r,r?pick(YES):pick(NO),x.e)});
+b.insertAdjacentHTML("beforeend",'<button class="hint" id="hint">Подсказка: убрать неверный ответ</button>');$("#hint").onclick=()=>{pick($$(".op:not([data-ok])")).remove();$("#hint").remove()}}
+function sMag(x,b){const o=pick([7,10,15]),j=pick([8,10,20,40]),r=o*j,w=new Set([r]);[o+j,r*2,r+o*10,r+100].forEach(v=>w.size<4&&w.add(v));b.innerHTML=`<div class="card"><p class="tag">Считаем увеличение</p><div class="big">Окуляр ×${o}<br>Объектив ×${j}</div><p style="text-align:center;margin:0">Во сколько раз увеличивает микроскоп?</p></div>`;opts(b,[...w].map(String),String(r),k=>(res(k),more(b,k,k?pick(YES):pick(NO),`${o} × ${j} = ${r}`)))}
+function sSort(x,b){let i=0,bad=[];const it=sh(x.i);const go=()=>{if(i==it.length){b.innerHTML=`<div class="card"><h2>${x.t}</h2>${x.b.map((n,k)=>`<p><b>${n}:</b> ${x.i.filter(z=>z[1]==k).map(z=>z[0]).join(", ")}</p>`).join("")}</div>`;res(bad.length<2);return more(b,bad.length<2,bad.length?`Правильно: ${it.length-bad.length} из ${it.length}`:pick(YES),bad.length?"Обрати внимание: "+bad.join(", "):"Всё разложено без ошибок")}
+b.innerHTML=`<p class="tag">${x.t} ${i+1} из ${it.length}</p><div class="card big">${it[i][0]}</div><div class="bins">${x.b.map((n,k)=>`<button class="op" ${k==it[i][1]?'data-ok="1"':""}>${n}</button>`).join("")}</div>`;
+on(".bins .op",(e,k)=>{const a=it[i],r=k==a[1];$$(".bins .op").forEach((z,m)=>{z.disabled=true;if(m==a[1])z.classList.add("ok")});if(!r){e.classList.add("no");bad.push(a[0])}score(r);say(r?"Верно":"Правильно: "+x.b[a[1]]);i++;setTimeout(()=>b.isConnected&&go(),r?550:1500)})};go()}
+function sPairs(x,b){let a=null,c=null,left=x.p.length,err=new Set();const L=sh(x.p),G=sh(x.p);b.innerHTML=`<h2>${x.t}</h2><p>Нажми слово слева, потом пару справа.</p><div class="two"><div>${L.map(p=>`<button class="op" data-l="${p[0]}">${p[0]}</button>`).join("")}</div><div>${G.map(p=>`<button class="op" data-r="${p[0]}">${p[1]}</button>`).join("")}</div></div>`;
+const chk=()=>{if(!a||!c)return;const u=a,v=c,r=u.dataset.l==v.dataset.r;a=c=null;[u,v].forEach(z=>z.classList.remove("sel"));if(r){[u,v].forEach(z=>{z.disabled=true;z.classList.add("ok","gone")});score(!err.has(u.dataset.l));say("Верно");if(!--left){res(err.size<2);more(b,1,err.size?"Все пары найдены!":pick(YES),x.p.map(p=>`${p[0]} — ${p[1]}`).join("<br>"))}}else{err.add(u.dataset.l);beep(0);say("Не пара");[u,v].forEach(z=>{z.classList.add("shake");setTimeout(()=>z.classList.remove("shake"),350)})}};
+on("[data-l]",e=>{if(a)a.classList.remove("sel");a=e;e.classList.add("sel");chk()});on("[data-r]",e=>{if(c)c.classList.remove("sel");c=e;e.classList.add("sel");chk()})}
+function sOrder(x,b){let i=0,e1=false,er=0;b.innerHTML=`<h2>${x.t}</h2><p>Нажимай по порядку, начиная с первого.</p><div class="card"><ol id="o" style="min-height:28px;font-weight:700"></ol></div><div>${sh(x.i).map(t=>`<button class="op" data-o="${x.i.indexOf(t)}">${t}</button>`).join("")}</div>`;
+on("[data-o]",e=>{if(+e.dataset.o==i){$("#o").insertAdjacentHTML("beforeend",`<li>${x.i[i]}</li>`);e.remove();score(!e1);if(e1)er++;e1=false;if(++i==x.i.length){res(er<2);more(b,er<2,"Порядок собран!",x.e)}}else{e1=true;beep(0);say("Сначала другое");e.classList.add("shake");setTimeout(()=>e.classList.remove("shake"),350)}})}
+function sLabel(x,b){const P0=PIC[x.pic],o=sh(P0.p.map((_,i)=>i));let i=0,bad=0;const go=()=>{if(i==o.length){I++;return step()}const k=o[i],ok=P0.p[k][0];b.innerHTML=`<div class="card"><p class="tag">Части ${P0.n}: ${i+1} из ${o.length}</p>${pic(x.pic,k)}<h2 style="margin:0;text-align:center">Что отмечено знаком «?»</h2></div>`;scrollTo(0,0);opts(b,[ok,...sh(P0.p.map(p=>p[0]).filter(n=>n!=ok)).slice(0,3)],ok,r=>{i++;if(!r)bad++;if(i==o.length)res(bad<2);more(b,r,r?pick(YES):"Это "+ok.toLowerCase(),"",go)})};go()}
+function check(pts,id){return`<div class="card"><p class="tag">Отметь, что удалось вспомнить</p>${pts.map((p,i)=>`<label class="ck"><input type="checkbox" id="${id}${i}"><span>${p}</span></label>`).join("")}</div>`}
+function sOral(x,b){const[t,p]=(x.k=="oral"?T:P)[x.n];b.innerHTML=`<div class="card"><p class="tag">${x.k=="oral"?"Расскажи вслух, как на зачёте":"Практическое задание"}</p><h2>${t}</h2><p style="margin:0">Расскажи бабушке, маме или коту. Не страшно, если вспомнишь не всё.</p></div><button class="go" id="ans">Сверить ответ</button>`;
+$("#ans").onclick=()=>{$("#ans").remove();b.insertAdjacentHTML("beforeend",check(p,"k"));const need=Math.ceil(p.length/2);more(b,1,"","",()=>{const n=$$("input:checked").length;$$("input").forEach(z=>z.disabled=true);$("#nx").parentNode.remove();res(n>=need);beep(n>=need);more(b,n>=need,`Получилось ${n} из ${p.length}`,`Чтобы задание засчиталось, нужно не меньше ${need}.`)});$("#nx").textContent="Проверить";scrollTo(0,0)}}
+function fin(){if(F.length){const L=F,ok=TOT-L.length;Q=L;F=[];I=0;RD++;keep();
+show(`<div class="bar"><b>Итог станции ${DAY+1}</b></div><div class="body"><div class="card"><p class="verd ret">↻ Станция пока не пройдена</p><p>Выполнено ${ok} из ${TOT}. Исправь остальное, и станция пройдена!</p><div class="mt"><i style="width:${ok/TOT*100}%"></i></div><p style="margin-top:14px"><b>Осталось повторить:</b></p>${list(L.map(name))}</div><button class="go" id="fx">Повторить ${zad(L.length)}</button><button class="go alt" id="gd">Сначала подсмотреть ответы</button><button class="go alt" id="lt">Вернусь позже</button></div>`);
+$("#fx").onclick=step;$("#gd").onclick=guide;$("#lt").onclick=home;return}
+const st=RD==1?3:RD==2?2:1,was=S.done[DAY];S.done[DAY]=Math.max(was||0,st);delete S.cur[DAY];save();beep(1);
+show(`<div class="bar"><b>Итог станции ${DAY+1}</b></div><div class="body"><div class="card" style="text-align:center"><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><p class="verd yes">✓ Станция пройдена!</p><p>Выполнены все задания: ${TOT} из ${TOT}.</p>${cr(DAY)}<p><b>${C[DAY][0]}</b>: ${was?"снова привет!":"новая находка в альбоме!"}</p><p>${DAY<9?was?"":`Открыта станция ${DAY+2}: «${D[DAY+1].t}». Она для следующего дня.</p><p><b>Теперь тетрадь:</b> перепиши из конспекта страницу «День ${DAY+1}».`:"Вся экспедиция пройдена. Тренируй билеты и термины!"}</p></div><button class="go" id="hm">На карту</button><button class="go alt" id="tt">10 терминов на бумаге</button></div>`);
+$("#hm").onclick=home;$("#tt").onclick=terms;const cl=["#f0532d","#ffd23f","#1f8a4c","#35b3cf"];for(let i=0;i<36;i++){const e=document.createElement("i");e.className="conf";e.style.cssText=`left:${Math.random()*98}vw;background:${cl[i%4]};animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),4000)}}
+function terms(){const mx=Math.min(9,Math.max(0,...Object.keys(S.done).map(Number))+1);const run=all=>{const L=sh(W.filter(w=>all||w[0]<=mx)),wk=L.filter(w=>S.weak[w[1]]).slice(0,5),T10=sh([...wk,...L.filter(w=>!wk.includes(w))].slice(0,10));
+show(`${head("Термины")}<div class="body"><div class="card"><h2>Напиши определения</h2><p>Возьми листок и напиши, что значит каждый термин. Потом сверимся.</p><ol>${T10.map(w=>`<li><b>${w[1]}</b></li>`).join("")}</ol></div><button class="go" id="c">Проверить себя</button></div>`);
+$("#c").onclick=()=>{show(`${head("Термины")}<div class="body"><div class="card"><p class="tag">Отметь термины, которые получились</p>${T10.map((w,i)=>`<label class="ck"><input type="checkbox" id="t${i}"><span><b>${w[1]}</b> — ${w[2]}</span></label>`).join("")}</div><button class="go" id="r">Готово</button></div>`);
+$("#r").onclick=()=>{let n=0;T10.forEach((w,i)=>{if($("#t"+i).checked){n++;delete S.weak[w[1]]}else S.weak[w[1]]=1});save();beep(1);show(`${head("Термины")}<div class="body"><div class="card" style="text-align:center"><div class="big">${n} из ${T10.length}</div><p class="verd ${n>=8?"yes":"ret"}">${n>=8?"✓ Допуск получен!":"↻ Пока без допуска"}</p><p>${n==T10.length?"Все термины получились!":"В игре нужно 8 из 10. Трудные термины попадутся ещё раз."}</p></div><button class="go" id="a">Ещё 10 терминов</button></div>`);$("#a").onclick=terms}}};
+show(`${head("Термины")}<div class="body"><div class="card"><h2>Допуск к зачёту</h2><p style="margin:0">Случайные термины, как у учителя. Понадобятся листок и ручка.</p></div><button class="go" id="p1">${mx==1?"Только день 1":"Дни 1–"+mx}</button><button class="go alt" id="p2">Все темы сразу</button></div>`);$("#p1").onclick=()=>run(0);$("#p2").onclick=()=>run(1)}
+function ticket(end,inDay){const[a,c]=sh(T.map((_,i)=>i)),p=Math.random()*P.length|0,it=[T[a],T[c],P[p]];
+show(`${inDay?`<div class="bar"><button id="back" aria-label="Выйти на карту">✕</button><b>Билет</b></div>`:head("Билет")}<div class="body"><div class="card"><p class="tag">Твой билет</p><ol>${it.map((x,i)=>`<li style="font-weight:700;font-size:19px">${i==2?"Практика. ":""}${x[0]}</li>`).join("")}</ol><p>Подумай 5 минут, набросай план на листке и отвечай вслух.</p></div><button class="go" id="a">Сверить ответы</button></div>`);
+$("#a").onclick=()=>{show(`<div class="bar"><button id="back">${inDay?"✕":"← Карта"}</button><b>Проверка билета</b></div><div class="body">${it.map((x,i)=>`<h2>${i+1}. ${x[0]}</h2>${check(x[1],"q"+i+"_")}`).join("")}<button class="go" id="e">Посчитать</button></div>`);
+$("#e").onclick=()=>{const all=$$("input"),n=all.filter(x=>x.checked).length,k=n/all.length;show(`<div class="body"><div class="card" style="text-align:center"><div class="big">${n} из ${all.length}</div><p class="verd ${k>=.5?"yes":"ret"}">${k>=.5?"✓ Билет сдан!":"↻ Билет пока не сдан"}</p><p>${k>.75?"Отличный, полный ответ!":k>=.5?"Хороший ответ. Добавь пару примеров, и будет ещё лучше.":"Начало есть! Нужна хотя бы половина. Загляни в «Ответы» и попробуй ещё раз."}</p></div><button class="go" id="z">${inDay?"К итогу станции":"Новый билет"}</button>${inDay?"":'<button class="go alt" id="h">На карту</button>'}</div>`);$("#z").onclick=inDay?()=>end(k>=.5):()=>ticket(home);if($("#h"))$("#h").onclick=home}}}
+function guide(){show(`${head("Ответы на вопросы")}<div class="body"><h2>Теория: 15 тем</h2>${T.map((t,i)=>`<details><summary>${i+1}. ${t[0]}</summary>${list(t[1])}</details>`).join("")}<h2 style="margin-top:22px">Практика</h2>${P.map(t=>`<details><summary>${t[0]}</summary>${list(t[1])}</details>`).join("")}<h2 style="margin-top:22px">Схемы</h2>${Object.values(PIC).map(a=>`<div class="card"><h2>Части ${a.n}</h2>${V(a.w,a.h,a.s+a.p.map((p,i)=>mark(p,i+1,12,15)).join(""),'width="330"')}<ol>${a.p.map(p=>`<li>${p[0]}</li>`).join("")}</ol></div>`).join("")}</div>`)}
+function album(){show(`${head("Альбом находок")}<div class="body"><p>За каждую станцию в альбом приходит новый житель.</p><div class="alb">${C.map((c,i)=>`<div class="card ${S.done[i]?"":"off"}">${cr(i)}<b>${S.done[i]?c[0]:"День "+(i+1)}</b><br>${S.done[i]?c[1]:"Кто же это?"}</div>`).join("")}</div></div>`)}
+/* Перенос на другое устройство: в ссылке только цифры хода игры, без имени и ответов */
+const QA=QZ.flat();
+function pack(){const n=nextDay(),c=S.cur[n],js=JSON.stringify;const code=x=>{if(x.w)return"w"+QA.findIndex(z=>z.id==x.id);if(x.k=="mag")return"m";return"s"+D[n].st.findIndex(z=>js(z)==js(x))};
+let t=["","",""];if(c){const q=c.q.map(code),f=c.f.map(code);if(![...q,...f].some(z=>z.includes("-")))t=[[n,c.i,c.rd,c.tot].join("."),q.join("."),f.join(".")]}
+return["1",D.map((_,i)=>S.done[i]||0).join(""),W.map((w,i)=>S.weak[w[1]]?i:"").filter(z=>z!=="").join("."),QA.map((z,i)=>S.miss.includes(z.id)?i:"").filter(z=>z!=="").join("."),...t].join("_")}
+function unpack(h){if(!/^1_[0-3]{10}_[\d.]*_[\d.]*_[\d.]*_[swm\d.]*_[swm\d.]*$/.test(h))return false;const[,d,w,m,c,q,f]=h.split("_"),L=z=>z?z.split("."):[],cnt=()=>Object.keys(S.done).length,own=cnt(),inc=[...d].filter(z=>+z).length;
+[...d].forEach((z,i)=>{if(+z)S.done[i]=Math.max(S.done[i]||0,+z)});
+if(inc>=own){S.weak={};L(w).forEach(i=>{if(W[i])S.weak[W[i][1]]=1});S.miss=L(m).filter(i=>QA[i]).map(i=>QA[i].id)}
+if(c){const[n,i,rd,tot]=c.split(".").map(Number),dec=z=>z=="m"?{k:"mag"}:z[0]=="w"?QA[z.slice(1)]&&{...QA[z.slice(1)],w:1}:D[n]&&D[n].st[z.slice(1)],qq=L(q).map(dec),ff=L(f).map(dec),o=S.cur[n];
+if(D[n]&&!S.done[n]&&qq.length&&i<=qq.length&&rd>0&&tot>0&&[...qq,...ff].every(Boolean)&&(!o||rd*1000+i>=o.rd*1000+o.i))S.cur[n]={q:qq,i,f:ff,rd,tot}}
+Object.keys(S.cur).forEach(n=>{if(S.done[n]&&n!=9&&+n<nextDay())delete S.cur[n]});S.seen=1;save();return true}
+function other(){const web=location.protocol.startsWith("http"),u=location.origin+location.pathname+"#go="+pack();let g="";if(web){const r=qrcode(0,"L");r.addData(u);r.make();g=r.createSvgTag({cellSize:4,margin:16,scalable:true})}
+show(`${head("На другом устройстве")}<div class="body"><div class="card"><h2>Продолжить там же</h2>${web?`<div class="qr">${g}</div><ol><li>На втором устройстве открой камеру.</li><li>Наведи её на этот квадратик.</li><li>Нажми на ссылку, которая появится.</li></ol><p style="margin:0">Игра откроется с того же места. Когда пройдёшь дальше, покажи новый квадратик: он каждый раз другой.</p>`:"<p>Квадратик для переноса появится, когда игра будет открыта по ссылке из интернета. Сейчас она открыта как файл на компьютере.</p>"}</div>${web?'<button class="go alt" id="cp">Скопировать ссылку</button>':""}</div>`);
+if(web)$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(u);$("#cp").textContent="Ссылка скопирована"}catch(e){prompt("Скопируй ссылку:",u)}}}
+function boot(){const m=location.hash.match(/^#go=(.+)$/);if(!m)return home();let ok=false;try{ok=unpack(decodeURIComponent(m[1]))}catch(e){}history.replaceState(null,"",location.pathname);
+const c=Object.keys(S.done).length,n=nextDay();show(`<div class="body"><div class="card" style="text-align:center">${cr(Math.max(0,c-1))}<p class="verd ${ok?"yes":"ret"}">${ok?"Всё на месте!":"Код не прочитался"}</p><p style="margin:0">${ok?`Пройдено станций: ${c} из 10.${S.cur[n]?" Начатая станция тоже здесь.":""}`:"Покажи квадратик на первом устройстве ещё раз. Всё пройденное здесь сохранилось."}</p></div><button class="go" id="ok">Играть дальше</button></div>`);$("#ok").onclick=home}
+addEventListener("hashchange",()=>{if(location.hash.startsWith("#go="))boot()});
+boot();
+}
+</script></body></html>
